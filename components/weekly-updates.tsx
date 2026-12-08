@@ -1,12 +1,22 @@
 "use client"
 
-import { useState } from "react"
-import Image from "next/image"
+import { useEffect, useState } from "react"
 import { X } from "lucide-react"
 import { weeklyUpdates } from "@/lib/journal-data"
 
 export function WeeklyUpdates() {
   const [selectedWeek, setSelectedWeek] = useState<any>(null)
+
+  useEffect(() => {
+    if (!selectedWeek) return
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSelectedWeek(null)
+      }
+    }
+    window.addEventListener("keydown", handleKeyDown)
+    return () => window.removeEventListener("keydown", handleKeyDown)
+  }, [selectedWeek])
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
@@ -43,8 +53,14 @@ export function WeeklyUpdates() {
 
       {/* 🚀 點擊彈出的 Taiwan News 風格大視窗 */}
       {selectedWeek && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="relative w-full max-w-3xl max-h-[85vh] overflow-y-auto rounded-xl border border-zinc-800 bg-zinc-950 p-6 shadow-2xl text-zinc-100">
+        <div
+          onClick={() => setSelectedWeek(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm animate-in fade-in duration-200"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-3xl max-h-[85vh] overflow-y-auto rounded-xl border border-zinc-800 bg-zinc-950 p-6 shadow-2xl text-zinc-100"
+          >
             {/* 關閉按鈕 */}
             <button onClick={() => setSelectedWeek(null)} className="absolute top-4 right-4 text-zinc-400 hover:text-zinc-100">
               <X className="h-6 w-6" />

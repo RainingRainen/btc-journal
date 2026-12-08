@@ -61,6 +61,24 @@ export function Navbar({
           </Button>
         </a>
       </nav>
+
+      <div className="flex gap-1 overflow-x-auto border-t border-border px-4 py-2 md:hidden">
+        {links.map((link, i) => {
+          const isActive = link.view === activeView
+
+          return (
+            <button
+              key={`mobile-${link.label}-${i}`}
+              onClick={() => onNavigate(link.view)}
+              className={`whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium transition-colors hover:text-primary ${
+                isActive ? "text-primary" : "text-muted-foreground"
+              }`}
+            >
+              {link.label}
+            </button>
+          )
+        })}
+      </div>
     </header>
   )
 }

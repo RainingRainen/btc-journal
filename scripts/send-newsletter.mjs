@@ -43,7 +43,7 @@ async function sendEmails() {
         <div style="font-family: sans-serif; line-height: 1.6; color: #333;">
           <h2>哈囉！</h2>
           <p>BTC Journal 網站上剛剛更新了最新的市場觀察與週記，快來看看本週的重點吧！</p>
-          <p><a href="https://你的網站網址.com" style="color: #0066cc; text-decoration: none; font-weight: bold;">👉 點擊這裡前往閱讀最新文章</a></p>
+          <p><a href="https://btc-journal.com" style="color: #0066cc; text-decoration: none; font-weight: bold;">👉 點擊這裡前往閱讀最新文章</a></p>
           <hr style="border: none; border-top: 1px solid #eaeaea; margin: 20px 0;" />
           <p style="font-size: 12px; color: #888;">感謝你訂閱 BTC Journal。</p>
         </div>

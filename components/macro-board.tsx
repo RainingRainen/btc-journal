@@ -10,6 +10,19 @@ interface MarketItem {
   loading: boolean
 }
 
+const COINGECKO_ID_MAP: Record<string, string> = {
+  BTCUSDT: "bitcoin",
+  ETHUSDT: "ethereum",
+}
+
+type CoinGeckoResponse = Record<
+  string,
+  {
+    usd?: number
+    usd_24h_change?: number
+  }
+>
+
 export function MacroBoard() {
   const [data, setData] = useState<MarketItem[]>([
     { symbol: "BTCUSDT", name: "Bitcoin", price: "--", change: 0, loading: true },
@@ -19,102 +32,129 @@ export function MacroBoard() {
   ])
 
   useEffect(() => {
+    let cancelled = false
+
     async function fetchMarketData() {
-      // 1. 抓取加密貨幣 (BTC & ETH) - 24/7 即時流動
-      const fetchCrypto = async (symbol: string) => {
-        try {
-          const res = await fetch(`https://api.binance.com/api/v3/ticker/24hr?symbol=${symbol}`)
-          if (!res.ok) return
-          const btcData = await res.json()
-          
-          if (btcData && btcData.lastPrice) {
-            setData((prev) =>
-              prev.map((item) => {
-                if (item.symbol === symbol) {
-                  return {
-                    ...item,
-                    price: `$${Number(btcData.lastPrice).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
-                    change: parseFloat(btcData.priceChangePercent || "0"),
-                    loading: false,
-                  }
-                }
-                return item
-              })
-            )
-          }
-        } catch (e) {
-          console.error(`Failed to fetch ${symbol}`, e)
+      let coinGeckoPromise: Promise<CoinGeckoResponse | null> | null = null
+
+      const getCoinGeckoData = () => {
+        if (!coinGeckoPromise) {
+          coinGeckoPromise = fetch(
+            "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd&include_24hr_change=true"
+          )
+            .then((res) => (res.ok ? (res.json() as Promise<CoinGeckoResponse>) : null))
+            .catch(() => null)
         }
+        return coinGeckoPromise
       }
 
-      // 2. 抓取美股 ETF (QQQ & SPY) - 使用開放 CORS 且休市依然保留最後收盤價的 API
-      const fetchStockClosePrice = async (symbol: string) => {
+      const stopLoading = (symbol: string) => {
+        if (cancelled) return
+        setData((prev) =>
+          prev.map((item) =>
+            item.symbol === symbol ? { ...item, loading: false } : item
+          )
+        )
+      }
+
+      const updateItem = (symbol: string, price: string, change: number) => {
+        if (cancelled) return
+        setData((prev) =>
+          prev.map((item) =>
+            item.symbol === symbol
+              ? { ...item, price, change, loading: false }
+              : item
+          )
+        )
+      }
+
+      // 1. 抓取加密貨幣 (BTC & ETH) - 優先 Binance，失敗時改用 CoinGecko
+      const fetchCrypto = async (symbol: string) => {
         try {
-          // 使用 Financial Modeling Prep 的免費開放端點
-          const res = await fetch(`https://financialmodelingprep.com/api/v3/quote-short/${symbol}?apikey=demo`)
-          
+          const res = await fetch(
+            `https://api.binance.com/api/v3/ticker/24hr?symbol=${symbol}`
+          )
           if (res.ok) {
-            const dataArr = await res.json()
-            if (dataArr && dataArr[0]) {
-              const currentPrice = dataArr[0].price
-              // 免費 Demo Endpoint 預設呈現最新價格 / 收盤價
-              setData((prev) =>
-                prev.map((item) => {
-                  if (item.symbol === symbol) {
-                    return {
-                      ...item,
-                      price: `$${Number(currentPrice).toFixed(2)}`,
-                      // 保持原預設或動態更新
-                      loading: false,
-                    }
-                  }
-                  return item
-                })
+            const cryptoData = await res.json()
+            if (cryptoData && cryptoData.lastPrice) {
+              updateItem(
+                symbol,
+                `$${Number(cryptoData.lastPrice).toLocaleString(undefined, {
+                  minimumFractionDigits: 2,
+                  maximumFractionDigits: 2,
+                })}`,
+                parseFloat(cryptoData.priceChangePercent || "0")
               )
               return
             }
           }
-          throw new Error("FMP Demo rate limited")
-        } catch {
-          // 備用第二來源：Stooq / Yahoo Open Endpoint 抓最後收盤價
-          try {
-            const res = await fetch(`https://query2.finance.yahoo.com/v10/finance/quoteSummary/${symbol}?modules=price`)
-            const json = await res.json()
-            const priceObj = json?.quoteSummary?.result?.[0]?.price
-            
-            const closePrice = priceObj?.regularMarketPrice?.raw || priceObj?.postMarketPrice?.raw
-            const changePct = priceObj?.regularMarketChangePercent?.raw ? priceObj.regularMarketChangePercent.raw * 100 : 0
-
-            if (closePrice) {
-              setData((prev) =>
-                prev.map((item) => {
-                  if (item.symbol === symbol) {
-                    return {
-                      ...item,
-                      price: `$${Number(closePrice).toFixed(2)}`,
-                      change: changePct,
-                      loading: false,
-                    }
-                  }
-                  return item
-                })
-              )
-            }
-          } catch (e) {
-            console.error(`Fallback error for ${symbol}`, e)
-          }
+        } catch (e) {
+          console.error(`Binance fetch failed for ${symbol}`, e)
         }
+
+        // Fallback: CoinGecko
+        try {
+          const cgData = await getCoinGeckoData()
+          const coinId = COINGECKO_ID_MAP[symbol]
+          const entry = coinId ? cgData?.[coinId] : undefined
+          if (entry && typeof entry.usd === "number" && Number.isFinite(entry.usd)) {
+            updateItem(
+              symbol,
+              `$${entry.usd.toLocaleString(undefined, {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+              })}`,
+              typeof entry.usd_24h_change === "number" && Number.isFinite(entry.usd_24h_change)
+                ? entry.usd_24h_change
+                : 0
+            )
+            return
+          }
+        } catch (e) {
+          console.error(`CoinGecko fallback failed for ${symbol}`, e)
+        }
+
+        stopLoading(symbol)
       }
 
-      await fetchCrypto("BTCUSDT")
-      await fetchCrypto("ETHUSDT")
-      fetchStockClosePrice("QQQ")
-      fetchStockClosePrice("SPY")
+      // 2. 抓取美股 ETF (QQQ & SPY) - 透過站內 Edge API Route 避免 CORS 與限流問題
+      const fetchStockClosePrice = async (symbol: string) => {
+        try {
+          const res = await fetch(`/api/quote?symbol=${encodeURIComponent(symbol)}`)
+          if (res.ok) {
+            const quote = await res.json()
+            if (typeof quote?.price === "number" && Number.isFinite(quote.price)) {
+              updateItem(
+                symbol,
+                `$${quote.price.toFixed(2)}`,
+                typeof quote.changePercent === "number" && Number.isFinite(quote.changePercent)
+                  ? quote.changePercent
+                  : 0
+              )
+              return
+            }
+          }
+        } catch (e) {
+          console.error(`Failed to fetch stock quote for ${symbol}`, e)
+        }
+
+        stopLoading(symbol)
+      }
+
+      await Promise.allSettled([
+        fetchCrypto("BTCUSDT"),
+        fetchCrypto("ETHUSDT"),
+        fetchStockClosePrice("QQQ"),
+        fetchStockClosePrice("SPY"),
+      ])
     }
 
     fetchMarketData()
     const interval = setInterval(fetchMarketData, 30000)
-    return () => clearInterval(interval)
+    return () => {
+      cancelled = true
+      clearInterval(interval)
+    }
   }, [])
 
   return (
@@ -146,7 +186,7 @@ export function MacroBoard() {
                   item.price
                 )}
               </div>
-              {!item.loading && (
+              {!item.loading && item.price !== "--" && (
                 <div
                   className={`text-xs font-semibold font-mono flex items-center gap-1 ${
                     isPositive ? "text-emerald-400" : "text-rose-400"
