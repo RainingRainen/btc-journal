@@ -2,10 +2,22 @@
 
 import { useEffect, useState } from "react"
 import { X } from "lucide-react"
-import { weeklyUpdates } from "@/lib/journal-data"
+import { weeklyUpdates, type WeeklyUpdate } from "@/lib/journal-data"
+
+function formatRange(start: string, end: string, withYear = false): string {
+  const [sy, sm, sd] = start.split("-")
+  const [ey, em, ed] = end.split("-")
+  if (!withYear) {
+    return `${sm}/${sd} – ${em}/${ed}`
+  }
+  if (sy === ey) {
+    return `${sy}/${sm}/${sd} – ${em}/${ed}`
+  }
+  return `${sy}/${sm}/${sd} – ${ey}/${em}/${ed}`
+}
 
 export function WeeklyUpdates() {
-  const [selectedWeek, setSelectedWeek] = useState<any>(null)
+  const [selectedWeek, setSelectedWeek] = useState<WeeklyUpdate | null>(null)
 
   useEffect(() => {
     if (!selectedWeek) return
@@ -30,15 +42,22 @@ export function WeeklyUpdates() {
       {/* 列表卡片 */}
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         {weeklyUpdates.map((update) => (
-          <article key={update.week} className="group flex flex-col overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950 shadow-lg">
+          <article key={update.startDate} className="group flex flex-col overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950 shadow-lg">
             <div className="relative aspect-[16/10] overflow-hidden border-b border-zinc-800">
               <img src={update.chart} alt={update.title} className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105" />
               <span className="absolute top-3 left-3 rounded-full bg-zinc-900/90 px-2.5 py-1 text-xs font-medium text-zinc-200">
-                Week {update.week}
+                {formatRange(update.startDate, update.endDate)}
               </span>
             </div>
             <div className="flex flex-1 flex-col p-5">
               <h3 className="text-lg font-semibold text-zinc-100 group-hover:text-amber-500 transition-colors">{update.title}</h3>
+              {update.kind === "recap" && (
+                <div className="mt-1.5">
+                  <span className="inline-block rounded-full border border-zinc-700 px-2 py-0.5 text-[11px] text-zinc-400">
+                    數據回顧
+                  </span>
+                </div>
+              )}
               <p className="mt-2 line-clamp-2 text-sm text-zinc-400 flex-1">{update.brief || "點擊閱讀完整分析內容..."}</p>
               <button 
                 onClick={() => setSelectedWeek(update)}
@@ -68,8 +87,17 @@ export function WeeklyUpdates() {
 
             {/* 內頁大標題 */}
             <div className="mb-6">
-              <span className="text-amber-500 font-medium text-sm">Week {selectedWeek.week} Log</span>
+              <span className="text-amber-500 font-medium text-sm">
+                {formatRange(selectedWeek.startDate, selectedWeek.endDate, true)}
+              </span>
               <h2 className="text-2xl sm:text-3xl font-bold mt-1 text-zinc-100">{selectedWeek.title}</h2>
+              {selectedWeek.kind === "recap" && (
+                <div className="mt-2">
+                  <span className="inline-block rounded-full border border-zinc-700 px-2 py-0.5 text-[11px] text-zinc-400">
+                    數據回顧
+                  </span>
+                </div>
+              )}
             </div>
 
             {/* 大封面圖 */}
@@ -79,7 +107,7 @@ export function WeeklyUpdates() {
 
             {/* 📰 新聞流：圖文交錯渲染區域 */}
             <div className="space-y-6 text-zinc-300 leading-relaxed">
-              {selectedWeek.content && selectedWeek.content.map((block: any, idx: number) => {
+              {selectedWeek.content && selectedWeek.content.map((block, idx) => {
                 if (block.type === "text") {
                   return <p key={idx} className="text-base whitespace-pre-line">{block.value}</p>
                 }

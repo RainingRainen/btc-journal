@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <rect x="0" y="0" width="1200" height="750" fill="#0b0e11" />
+  <text x="64" y="58" fill="#f4f4f5" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="700">BTC/USD · 2026/11/30 – 12/06</text>
+  <text x="64" y="92" fill="#a1a1aa" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="500">Open $59,959 · High $61,417 · Low $40,864 · Close $46,409</text>
+  <text x="1136" y="60" fill="#f43f5e" font-family="system-ui, -apple-system, sans-serif" font-size="32" font-weight="700" text-anchor="end">-22.6%</text>
+  <text x="1136" y="90" fill="#71717a" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" text-anchor="end">WEEKLY RETURN</text>
+  <line x1="64" y1="116" x2="1136" y2="116" stroke="#1e242c" stroke-width="1" />
+  <rect x="790.0" y="148.0" width="242.0" height="496.0" fill="#f59e0b" fill-opacity="0.09" rx="6" />
+  <line x1="790.0" y1="148.0" x2="790.0" y2="644.0" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="4 4" />
+  <text x="911.0" y="138.0" fill="#f59e0b" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" text-anchor="middle">TARGET WEEK</text>
+  <line x1="64.0" y1="148.0" x2="1032.0" y2="148.0" stroke="#1c222b" stroke-width="1" />
+  <text x="1048.0" y="153.0" fill="#a1a1aa" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="500">$78,969</text>
+  <line x1="64.0" y1="272.0" x2="1032.0" y2="272.0" stroke="#1c222b" stroke-width="1" />
+  <text x="1048.0" y="277.0" fill="#a1a1aa" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="500">$68,577</text>
+  <line x1="64.0" y1="396.0" x2="1032.0" y2="396.0" stroke="#1c222b" stroke-width="1" />
+  <text x="1048.0" y="401.0" fill="#a1a1aa" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="500">$58,185</text>
+  <line x1="64.0" y1="520.0" x2="1032.0" y2="520.0" stroke="#1c222b" stroke-width="1" />
+  <text x="1048.0" y="525.0" fill="#a1a1aa" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="500">$47,792</text>
+  <line x1="64.0" y1="644.0" x2="1032.0" y2="644.0" stroke="#1c222b" stroke-width="1" />
+  <text x="1048.0" y="649.0" fill="#a1a1aa" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="500">$37,400</text>
+  <line x1="306.0" y1="148.0" x2="306.0" y2="644.0" stroke="#181d25" stroke-width="1" stroke-dasharray="3 4" />
+  <line x1="548.0" y1="148.0" x2="548.0" y2="644.0" stroke="#181d25" stroke-width="1" stroke-dasharray="3 4" />
+  <line x1="81.3" y1="189.3" x2="81.3" y2="211.3" stroke="#10b981" stroke-width="2.2" stroke-opacity="0.72" />
+  <rect x="71.6" y="192.7" width="19.4" height="7.6" fill="#10b981" fill-opacity="0.72" rx="2" />
+  <line x1="115.9" y1="191.5" x2="115.9" y2="222.9" stroke="#f43f5e" stroke-width="2.2" stroke-opacity="0.72" />
+  <rect x="106.2" y="192.7" width="19.4" height="17.9" fill="#f43f5e" fill-opacity="0.72" rx="2" />
+  <line x1="150.4" y1="198.9" x2="150.4" y2="217.5" stroke="#10b981" stroke-width="2.2" stroke-opacity="0.72" />
+  <rect x="140.7" y="207.7" width="19.4" height="2.9" fill="#10b981" fill-opacity="0.72" rx="2" />
+  <line x1="185.0" y1="205.9" x2="185.0" y2="242.1" stroke="#f43f5e" stroke-width="2.2" stroke-opacity="0.72" />
+  <rect x="175.3" y="207.7" width="19.4" height="31.3" fill="#f43f5e" fill-opacity="0.72" rx="2" />
+  <line x1="219.6" y1="238.0" x2="219.6" y2="283.0" stroke="#f43f5e" stroke-width="2.2" stroke-opacity="0.72" />
+  <rect x="209.9" y="239.0" width="19.4" height="36.9" fill="#f43f5e" fill-opacity="0.72" rx="2" />
+  <line x1="254.1" y1="274.4" x2="254.1" y2="334.6" stroke="#f43f5e" stroke-width="2.2" stroke-opacity="0.72" />
+  <rect x="244.5" y="275.9" width="19.4" height="49.2" fill="#f43f5e" fill-opacity="0.72" rx="2" />
+  <line x1="288.7" y1="302.1" x2="288.7" y2="350.3" stroke="#10b981" stroke-width="2.2" stroke-opacity="0.72" />
+  <rect x="279.0" y="311.0" width="19.4" height="14.0" fill="#10b981" fill-opacity="0.72" rx="2" />
+  <line x1="323.3" y1="307.5" x2="323.3" y2="328.6" stroke="#f43f5e" stroke-width="2.2" stroke-opacity="0.72" />
+  <rect x="313.6" y="311.0" width="19.4" height="5.4" fill="#f43f5e" fill-opacity="0.72" rx="2" />
+  <line x1="357.9" y1="310.3" x2="357.9" y2="335.2" stroke="#10b981" stroke-width="2.2" stroke-opacity="0.72" />
+  <rect x="348.2" y="315.9" width="19.4" height="2.0" fill="#10b981" fill-opacity="0.72" rx="2" />
+  <line x1="392.4" y1="315.5" x2="392.4" y2="350.3" stroke="#f43f5e" stroke-width="2.2" stroke-opacity="0.72" />
+  <rect x="382.7" y="315.9" width="19.4" height="22.8" fill="#f43f5e" fill-opacity="0.72" rx="2" />
+  <line x1="427.0" y1="326.4" x2="427.0" y2="357.9" stroke="#f43f5e" stroke-width="2.2" stroke-opacity="0.72" />
+  <rect x="417.3" y="338.7" width="19.4" height="13.0" fill="#f43f5e" fill-opacity="0.72" rx="2" />
+  <line x1="461.6" y1="344.0" x2="461.6" y2="401.7" stroke="#f43f5e" stroke-width="2.2" stroke-opacity="0.72" />
+  <rect x="451.9" y="351.6" width="19.4" height="37.0" fill="#f43f5e" fill-opacity="0.72" rx="2" />
+  <line x1="496.1" y1="364.3" x2="496.1" y2="432.2" stroke="#10b981" stroke-width="2.2" stroke-opacity="0.72" />
+  <rect x="486.5" y="373.2" width="19.4" height="15.5" fill="#10b981" fill-opacity="0.72" rx="2" />
+  <line x1="530.7" y1="355.7" x2="530.7" y2="390.3" stroke="#10b981" stroke-width="2.2" stroke-opacity="0.72" />
+  <rect x="521.0" y="360.5" width="19.4" height="12.7" fill="#10b981" fill-opacity="0.72" rx="2" />
+  <line x1="565.3" y1="320.9" x2="565.3" y2="370.8" stroke="#10b981" stroke-width="2.2" stroke-opacity="0.72" />
+  <rect x="555.6" y="359.9" width="19.4" height="2.0" fill="#10b981" fill-opacity="0.72" rx="2" />
+  <line x1="599.9" y1="355.5" x2="599.9" y2="383.7" stroke="#f43f5e" stroke-width="2.2" stroke-opacity="0.72" />
+  <rect x="590.2" y="359.9" width="19.4" height="17.5" fill="#f43f5e" fill-opacity="0.72" rx="2" />
+  <line x1="634.4" y1="368.6" x2="634.4" y2="407.2" stroke="#10b981" stroke-width="2.2" stroke-opacity="0.72" />
+  <rect x="624.7" y="369.8" width="19.4" height="7.5" fill="#10b981" fill-opacity="0.72" rx="2" />
+  <line x1="669.0" y1="356.1" x2="669.0" y2="375.8" stroke="#10b981" stroke-width="2.2" stroke-opacity="0.72" />
+  <rect x="659.3" y="368.4" width="19.4" height="2.0" fill="#10b981" fill-opacity="0.72" rx="2" />
+  <line x1="703.6" y1="349.2" x2="703.6" y2="389.1" stroke="#f43f5e" stroke-width="2.2" stroke-opacity="0.72" />
+  <rect x="693.9" y="368.4" width="19.4" height="7.5" fill="#f43f5e" fill-opacity="0.72" rx="2" />
+  <line x1="738.1" y1="372.0" x2="738.1" y2="387.5" stroke="#f43f5e" stroke-width="2.2" stroke-opacity="0.72" />
+  <rect x="728.5" y="375.9" width="19.4" height="6.5" fill="#f43f5e" fill-opacity="0.72" rx="2" />
+  <line x1="772.7" y1="363.7" x2="772.7" y2="395.0" stroke="#10b981" stroke-width="2.2" stroke-opacity="0.72" />
+  <rect x="763.0" y="374.8" width="19.4" height="7.6" fill="#10b981" fill-opacity="0.72" rx="2" />
+  <line x1="807.3" y1="367.7" x2="807.3" y2="400.5" stroke="#f43f5e" stroke-width="2.2" stroke-opacity="1" />
+  <rect x="797.6" y="374.8" width="19.4" height="5.1" fill="#f43f5e" fill-opacity="1" rx="2" />
+  <line x1="841.9" y1="357.4" x2="841.9" y2="383.8" stroke="#10b981" stroke-width="2.2" stroke-opacity="1" />
+  <rect x="832.2" y="378.9" width="19.4" height="2.0" fill="#10b981" fill-opacity="1" rx="2" />
+  <line x1="876.4" y1="366.5" x2="876.4" y2="389.4" stroke="#f43f5e" stroke-width="2.2" stroke-opacity="1" />
+  <rect x="866.7" y="378.9" width="19.4" height="9.0" fill="#f43f5e" fill-opacity="1" rx="2" />
+  <line x1="911.0" y1="379.5" x2="911.0" y2="484.3" stroke="#f43f5e" stroke-width="2.2" stroke-opacity="1" />
+  <rect x="901.3" y="387.8" width="19.4" height="72.9" fill="#f43f5e" fill-opacity="1" rx="2" />
+  <line x1="945.6" y1="451.7" x2="945.6" y2="589.7" stroke="#f43f5e" stroke-width="2.2" stroke-opacity="1" />
+  <rect x="935.9" y="460.7" width="19.4" height="88.3" fill="#f43f5e" fill-opacity="1" rx="2" />
+  <line x1="980.1" y1="543.2" x2="980.1" y2="602.7" stroke="#f43f5e" stroke-width="2.2" stroke-opacity="1" />
+  <rect x="970.5" y="549.0" width="19.4" height="27.9" fill="#f43f5e" fill-opacity="1" rx="2" />
+  <line x1="1014.7" y1="526.5" x2="1014.7" y2="578.4" stroke="#10b981" stroke-width="2.2" stroke-opacity="1" />
+  <rect x="1005.0" y="536.5" width="19.4" height="40.5" fill="#10b981" fill-opacity="1" rx="2" />
+  <text x="81.3" y="672.0" fill="#71717a" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="500" text-anchor="middle">11/09</text>
+  <text x="323.3" y="672.0" fill="#71717a" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="500" text-anchor="middle">11/16</text>
+  <text x="565.3" y="672.0" fill="#71717a" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="500" text-anchor="middle">11/23</text>
+  <text x="807.3" y="672.0" fill="#f59e0b" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" text-anchor="middle">11/30</text>
+  <text x="1014.7" y="672.0" fill="#f59e0b" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" text-anchor="middle">12/06</text>
+  <line x1="64" y1="696" x2="1136" y2="696" stroke="#1e242c" stroke-width="1" />
+  <text x="64" y="724" fill="#52525b" font-family="system-ui, -apple-system, sans-serif" font-size="13">28-Day Daily Candles (UTC)</text>
+  <text x="1136" y="724" fill="#71717a" font-family="system-ui, -apple-system, sans-serif" font-size="13" text-anchor="end">Data: Yahoo Finance · btc-journal.com</text>
+</svg>
